@@ -1,0 +1,84 @@
+[
+ {
+  "sha": "edae846a9a17442c00429f2b15375afbfa0376c9",
+  "node_id": "C_kwDOAJy2KtoAKGVkYWU4NDZhOWExNzQ0MmMwMDQyOWYyYjE1Mzc1YWZiZmEwMzc2Yzk",
+  "commit": {
+   "author": {
+    "name": "Andrew Clark",
+    "email": "git@andrewclark.io",
+    "date": "2026-11-25T17:49:58Z"
+   },
+   "committer": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "2026-11-25T17:49:58Z"
+   },
+   "message": "[Ledgers] Forward ledgers from a decoded response (#37634)\n\nAdds support for consuming a Ledger total from a response and rendering\nit inside a new Flight response (\"forwarding\"), while preserving the\nincremental nature of the accumulated total. If the new Flight render is\naborted during partial prerendering before the original response has\nfinished, the Ledger in the new response will represent only the data\nthat had been decoded up to that point.\n\nThis differs from embedding the total into the new response as a regular\nthenable or promise, e.g. `Promise.resolve(ledgerTotal)`. Such a promise\nwould only resolve when the original response has finished streaming; by\ndesign, you cannot observe a partial total.\n\nTo get the partial total, you must pass the special Ledger thenable\ndirectly to the new response without unwrapping it. This makes it harder\nto accidentally observe a total that is out of sync with its\ncorresponding data.\n\nForwarding is incremental. Each destination resumes a Set total where it\nleft off, rather than rescanning it on every batch, so a total that\ngrows by one entry per batch costs linear time. The forwarded total and\nits entries go through the same taint checks as any other value sent to\nthe client.\n\nNo new public API is required.",
+   "tree": {
+    "sha": "79a257a1a566d25903f70daaffe8ca616df39d35",
+    "url": "https://api.github.com/repos/react/react/git/trees/79a257a1a566d25903f70daaffe8ca616df39d35"
+   },
+   "url": "https://api.github.com/repos/react/react/git/commits/edae846a9a17442c00429f2b15375afbfa0376c9",
+   "comment_count": 0,
+   "verification": {
+    "verified": true,
+    "reason": "valid",
+    "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrBx/GCRC1aQ7uu5UhlAAAkv0QAKiyHqk3bdyN0S45NlJDm9+M\nyjWnBNMZtDTOjTWzszvprncBt+i3KFYn0Aj1jO/inHDqPe/rIPz1cALVtxRqvkIt\n/3LvTluAispmOOQEhFdHmr5th/IsbNRhVr0V1h3suvnOo/G0WFJo9uLgvJYWv3I5\n4EYOF3resrrh+hGqXc9nNlu8gIJT/FuFZmaPhHjVR7PLPJVHDAwfjQ4eqypjtDgH\n91Oxob3dqvzipi847KvMg7TPTxlXOZ3HiKkQ5/qGlBqKYA8TiSyGIUpEoNR4lL20\nUige90W7zlTXw2uaKU6Y47fyfQmMom8S+6GPvBR41dUcjrHUubbvaky8otdf73F/\n9tpRZwOOKQMq5ECIjzfjKKmox9knq+XJl98rOc9TusFE+tZK8KG+LtoCRhRQEPdQ\ntRYA9JTt/2AJfKFX8K0S2zJxzxjk6aZAoLEA/RonSh0Se1bfZZSdusfjf9ZgS/Er\nDFIOQveVRW2xssdH4Jd7I9EkocCfZ2yDd459ra3DkDo7l4y1OCek6yHdW5N4oJIO\nPjlu20kvLzxSBeHrpkKQJyJiZUjj/kdDmiaTtbcNe3Wzf/7qTXqytvc2F1C/poC0\nDI+uYmOSyBls16mpmXOS3RPL3oEuNsI1UIfLMeaxqS7U4tzRO8k6JnBfbi9CoMF7\n+2e2adUeeAsmFeGyCDrt\n=ILYz\n-----END PGP SIGNATURE-----\n",
+    "payload": "tree 79a257a1a566d25903f70daaffe8ca616df39d35\nparent 25d9ce24b26baa12974348b93dfb6a99c388b956\nauthor Andrew Clark <git@andrewclark.io> 1795628998 -0500\ncommitter GitHub <noreply@github.com> 1795628998 -0500\n\n[Ledgers] Forward ledgers from a decoded response (#37634)\n\nAdds support for consuming a Ledger total from a response and rendering\nit inside a new Flight response (\"forwarding\"), while preserving the\nincremental nature of the accumulated total. If the new Flight render is\naborted during partial prerendering before the original response has\nfinished, the Ledger in the new response will represent only the data\nthat had been decoded up to that point.\n\nThis differs from embedding the total into the new response as a regular\nthenable or promise, e.g. `Promise.resolve(ledgerTotal)`. Such a promise\nwould only resolve when the original response has finished streaming; by\ndesign, you cannot observe a partial total.\n\nTo get the partial total, you must pass the special Ledger thenable\ndirectly to the new response without unwrapping it. This makes it harder\nto accidentally observe a total that is out of sync with its\ncorresponding data.\n\nForwarding is incremental. Each destination resumes a Set total where it\nleft off, rather than rescanning it on every batch, so a total that\ngrows by one entry per batch costs linear time. The forwarded total and\nits entries go through the same taint checks as any other value sent to\nthe client.\n\nNo new public API is required.",
+    "verified_at": "2026-11-25T17:49:58Z"
+   }
+  },
+  "url": "https://api.github.com/repos/react/react/commits/edae846a9a17442c00429f2b15375afbfa0376c9",
+  "html_url": "https://github.com/react/react/commit/edae846a9a17442c00429f2b15375afbfa0376c9",
+  "comments_url": "https://api.github.com/repos/react/react/commits/edae846a9a17442c00429f2b15375afbfa0376c9/comments",
+  "author": {
+   "login": "acdlite",
+   "id": 3624098,
+   "node_id": "MDQ6VXNlcjM2MjQwOTg=",
+   "avatar_url": "https://avatars.githubusercontent.com/u/3624098?v=4",
+   "gravatar_id": "",
+   "url": "https://api.github.com/users/acdlite",
+   "html_url": "https://github.com/acdlite",
+   "followers_url": "https://api.github.com/users/acdlite/followers",
+   "following_url": "https://api.github.com/users/acdlite/following{/other_user}",
+   "gists_url": "https://api.github.com/users/acdlite/gists{/gist_id}",
+   "starred_url": "https://api.github.com/users/acdlite/starred{/owner}{/repo}",
+   "subscriptions_url": "https://api.github.com/users/acdlite/subscriptions",
+   "organizations_url": "https://api.github.com/users/acdlite/orgs",
+   "repos_url": "https://api.github.com/users/acdlite/repos",
+   "events_url": "https://api.github.com/users/acdlite/events{/privacy}",
+   "received_events_url": "https://api.github.com/users/acdlite/received_events",
+   "type": "User",
+   "user_view_type": "public",
+   "site_admin": false
+  },
+  "committer": {
+   "login": "web-flow",
+   "id": 19864447,
+   "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+   "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+   "gravatar_id": "",
+   "url": "https://api.github.com/users/web-flow",
+   "html_url": "https://github.com/web-flow",
+   "followers_url": "https://api.github.com/users/web-flow/followers",
+   "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+   "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+   "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+   "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+   "organizations_url": "https://api.github.com/users/web-flow/orgs",
+   "repos_url": "https://api.github.com/users/web-flow/repos",
+   "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+   "received_events_url": "https://api.github.com/users/web-flow/received_events",
+   "type": "User",
+   "user_view_type": "public",
+   "site_admin": false
+  },
+  "parents": [
+   {
+    "sha": "25d9ce24b26baa12974348b93dfb6a99c388b956",
+    "url": "https://api.github.com/repos/react/react/commits/25d9ce24b26baa12974348b93dfb6a99c388b956",
+    "html_url": "https://github.com/react/react/commit/25d9ce24b26baa12974348b93dfb6a99c388b956"
+   }
+  ]
+ }
+]

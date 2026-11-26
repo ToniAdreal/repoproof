@@ -1,0 +1,39 @@
+{
+ "name": "react",
+ "description": "React is a JavaScript library for building user interfaces.",
+ "license": "MIT",
+ "maintainers": [
+  {
+   "name": "fb",
+   "email": "opensource+npm@fb.com"
+  },
+  {
+   "name": "react-bot",
+   "email": "react-core@meta.com"
+  }
+ ],
+ "repository": {
+  "url": "git+https://github.com/react/react.git",
+  "type": "git",
+  "directory": "packages/react"
+ },
+ "homepage": "https://react.dev/",
+ "dist-tags": {
+  "beta": "19.0.0-beta-26f2496093-20240514",
+  "rc": "19.0.0-rc.1",
+  "next": "19.3.0-canary-d5736f09-20260507",
+  "latest": "19.3.1",
+  "backport": "19.1.10",
+  "experimental": "0.0.0-experimental-92bb0678-20261124",
+  "canary": "19.3.0-canary-92bb0678-20261124"
+ },
+ "readmeFilename": "",
+ "time": {
+  "created": "2011-10-26T17:46:21.942Z",
+  "modified": "2026-11-25T16:24:50.725Z",
+  "19.3.1": "2026-10-14T16:47:15.290Z"
+ },
+ "versions": [
+  "19.3.1"
+ ]
+}
